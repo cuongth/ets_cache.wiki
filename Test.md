@@ -10,6 +10,9 @@ After build all modules in *src/*, standing in erlang shell, you can run
     boss_cache_adapter_ets:get(Conn, "Key", "011").
     boss_cache_adapter_ets:set(Conn, "Key", "013", "Val13", 60).
     boss_cache_adapter_ets:get(Conn, "Key", "010").
+    boss_cache_adapter_ets:set(Conn, "Key", "014", "Val14", 60).
+    boss_cache_adapter_ets:set(Conn, "Key", "015", "Val15", 60).
+    boss_cache_adapter_ets:delete(Conn, "Key", "015").
     
     boss_cache_adapter_ets:terminate(Conn).
 
