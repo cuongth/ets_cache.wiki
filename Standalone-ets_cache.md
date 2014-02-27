@@ -71,3 +71,5 @@ Usage:
     my_cache_adapter_ets:delete(Conn, "Key015").
 
     my_cache_adapter_ets:stop(Conn).
+
+TODO: Which current version, we access private ets table through *gen_server*, if we use a pool of connections, it doesn't give great performance. Loïc Hoguin, author of cowboy server, recommended me to use public ets table without gen_server wrapper. I'll think about it to improve.
