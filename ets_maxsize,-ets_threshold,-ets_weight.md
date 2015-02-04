@@ -9,6 +9,7 @@ Table in cache_server keep {Key, Value} elements : bronzeboyvn_cache_server tabl
 These tables will not be real-time shrunken.
 We check size of bronzeboy_cache_server whenever user set {Key, Value}.
 
+```erlang
     check_memsize(ValueEts, Size) ->
         F = fun (X) ->
             case X of
@@ -23,10 +24,13 @@ We check size of bronzeboy_cache_server whenever user set {Key, Value}.
             ValueSize > Size -> over; %% we will shrink table
             true -> ok
         end.
+```
 
 That is the reason I use
 
+```erlang
     Size = MaxSize/2
+```
 
 to decide if we shrink 2 tables.
 
@@ -34,10 +38,14 @@ to decide if we shrink 2 tables.
 
 After tables have been shrunken, we check size of bronzeboyvn_cache_server with
 
+```erlang
     Size = MaxSize*Threshold/2
+```
 
 If check_memsize is still over, we sort elements {Key, Accesses, StartTime, RemainTime} of bronzeboyvn_check_server by weight, then delete light elements until size of bronzeboyvn_cache_server doesn't exceed MaxSize*Threshold/2.
 
 ### ets_weight
 
+```erlang
     weight(Key) = Accesses*EtsWeight + StartTime + RemainTime
+```
